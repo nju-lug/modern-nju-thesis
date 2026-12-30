@@ -90,6 +90,7 @@
     doc: (..args) => {
       doc(
         ..args,
+        anonymous: anonymous,
         info: info + args.named().at("info", default: (:)),
       )
     },
