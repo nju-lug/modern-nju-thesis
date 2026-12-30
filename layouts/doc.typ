@@ -2,6 +2,7 @@
 #let doc(
   // documentclass 传入参数
   info: (:),
+  anonymous: false,
   // 其他参数
   fallback: false,  // 字体缺失时使用 fallback，不显示豆腐块
   lang: "zh",
@@ -27,7 +28,7 @@
   // 4.  PDF 元信息
   set document(
     title: (("",)+ info.title).sum(),
-    author: info.author,
+    author: if anonymous { () } else { info.author },
   )
 
   // 5. 修复多个引用 cite 时的样式问题
